@@ -24,6 +24,7 @@
 #include <openrct2/config/Config.h>
 #include <openrct2/core/String.hpp>
 #include <openrct2/drawing/ColourMap.h>
+#include <openrct2/drawing/Drawing.Sprite.h>
 #include <openrct2/drawing/Drawing.String.h>
 #include <openrct2/drawing/Drawing.h>
 #include <openrct2/drawing/Rectangle.h>
@@ -34,6 +35,7 @@
 #include <openrct2/object/ObjectLimits.h>
 #include <openrct2/object/ObjectManager.h>
 #include <openrct2/object/RideObject.h>
+#include <openrct2/rct1/RCT1.h>
 #include <openrct2/ride/RideData.h>
 #include <openrct2/ride/TrackData.h>
 #include <openrct2/ride/TrackDesignRepository.h>
@@ -268,6 +270,199 @@ namespace OpenRCT2::Ui::Windows
         5, 6, 5, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 0, 0, 0,
     };
 
+    static ImageIndex WindowNewRideGetAlternativeImage(uint8_t rideEntryIndex)
+    {
+        constexpr const int32_t SPR_CSG_RIDE_PREVIEWS_BEGIN = SPR_CSG_BEGIN + 64195;
+
+        if (!IsCsgLoaded())
+        {
+            return kImageIndexUndefined;
+        }
+
+        auto objectEntry = ObjectEntryGetObject(ObjectType::ride, rideEntryIndex);
+        auto rideEntryName = objectEntry->GetIdentifier();
+
+        if (String::equals(rideEntryName, "rct2.ride.nrl"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::miniatureRailway);
+        if (String::equals(rideEntryName, "rct2.ride.mono2"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::monorail);
+        if (String::equals(rideEntryName, "rct2.ride.clift1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::chairlift);
+        if (String::equals(rideEntryName, "rct2.ride.smono"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::suspendedMonorail);
+
+        if (String::equals(rideEntryName, "rct2.ride.monbk"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::cycleRailway);
+        if (String::equals(rideEntryName, "rct2.ride.chbuild"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::crookedHouse);
+        if (String::equals(rideEntryName, "rct2.ride.hhbuild"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::hauntedHouse);
+        if (String::equals(rideEntryName, "rct2.ride.fwh1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::ferrisWheel);
+        if (String::equals(rideEntryName, "rct2.ride.hmaze"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::hedgeMaze);
+        if (String::equals(rideEntryName, "rct2.ride.mgr1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::merryGoRound);
+        if (String::equals(rideEntryName, "rct2.ride.golf1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::miniatureGolf);
+        if (String::equals(rideEntryName, "rct2.ride.obs1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::observationTower);
+        if (String::equals(rideEntryName, "rct2.ride.spcar"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::carRide);
+        if (String::equals(rideEntryName, "rct2.ride.helicar"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::cycleMonorail);
+        if (String::equals(rideEntryName, "rct2.ride.hskelt"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::spiralSlide);
+        if (String::equals(rideEntryName, "rct2.ride.dodg1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::dodgems);
+        if (String::equals(rideEntryName, "rct2.ride.srings"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::spaceRings);
+        if (String::equals(rideEntryName, "rct2.ride.circus1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::circus);
+        if (String::equals(rideEntryName, "rct2.ride.gtc"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::ghostTrain);
+        if (String::equals(rideEntryName, "rct2.ride.fsauc"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::flyingSaucers);
+
+        if (String::equals(rideEntryName, "rct2.ride.mft"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::woodenTwisterRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.wmouse"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::woodenCrazyRodentRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.sfric1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::woodenSideFrictionRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.vreel"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::virginiaReel);
+        if (String::equals(rideEntryName, "rct2.ride.revcar"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::woodenReverseRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.smc1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::steelWildMouseRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.ivmc1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::invertedWildMouseCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.amt1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::mineTrainRollerCoaster);
+        // Skipping Looping RC, as it's too different.
+        if (String::equals(rideEntryName, "rct2.ride.togst"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::standUpSteelRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.bmsd"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::steelTwisterRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.bmsu"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::steelTwisterRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.bmfl"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::steelTwisterRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.arrsw1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::suspendedRollerCoaster);
+        // Skipping Compact Inverted
+        if (String::equals(rideEntryName, "rct2.ride.nemt"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::invertedRollerCoaster);
+        // Skipping mini suspended
+        if (String::equals(rideEntryName, "rct2.ride.steep1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::singleRailRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.bob1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::bobsledRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.utcar"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::heartlineTwisterRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.utcarr"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::heartlineTwisterRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.vekst"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::flyingRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.revf1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::reverseFreefallRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.bmvd"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::verticalRollerCoaster);
+        if (String::equals(rideEntryName, "rct2.ride.thcar"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::airPoweredVerticalCoaster);
+
+        if (String::equals(rideEntryName, "rct2.ride.twist1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::twist);
+        if (String::equals(rideEntryName, "rct2.ride.ssc1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::launchedFreefall);
+        if (String::equals(rideEntryName, "rct2.ride.swsh1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::swingingShip);
+        if (String::equals(rideEntryName, "rct2.ride.swsh2"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::swingingInverterShip);
+        if (String::equals(rideEntryName, "rct2.ride.simpod"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::motionSimulator);
+        if (String::equals(rideEntryName, "rct2.ride.c3d"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::_3DCinema);
+        if (String::equals(rideEntryName, "rct2.ride.topsp1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::topSpin);
+        if (String::equals(rideEntryName, "rct2.ride.gdrop1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::rotoDrop);
+        if (String::equals(rideEntryName, "rct2.ride.enterp"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::enterprise);
+
+        if (String::equals(rideEntryName, "rct2.ride.ding1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::waterSlide);
+        if (String::equals(rideEntryName, "rct2.ride.lfb1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::logFlume);
+        if (String::equals(rideEntryName, "rct2.ride.rapboat"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::riverRapids);
+        if (String::equals(rideEntryName, "rct2.ride.spboat"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::riverRide);
+        if (String::equals(rideEntryName, "rct2.ride.rboat"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::boatHire);
+        if (String::equals(rideEntryName, "rct2.ride.rftboat"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::raftRide);
+        if (String::equals(rideEntryName, "rct2.ride.cstboat"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::waterCoaster);
+
+        if (String::equals(rideEntryName, "rct2.ride.infok"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::informationKiosk);
+
+        if (String::equals(rideEntryName, "rct2.ride.burgb"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::burgerBar);
+        if (String::equals(rideEntryName, "rct2.ride.chcks"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::friedChickenStall);
+        if (String::equals(rideEntryName, "rct2.ride.chpsh"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::chipsStall);
+        if (String::equals(rideEntryName, "rct2.ride.cndyf"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::candyflossStall);
+        if (String::equals(rideEntryName, "rct2.ride.dough"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::doughnutShop);
+        if (String::equals(rideEntryName, "rct2.ride.hotds"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::hotDogStall);
+        if (String::equals(rideEntryName, "rct2.ride.icecr1"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::iceCreamStall);
+        if (String::equals(rideEntryName, "rct2.ride.pizzs"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::pizzaStall);
+        if (String::equals(rideEntryName, "rct2.ride.popcs"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::popcornStall);
+        if (String::equals(rideEntryName, "rct2.ride.sqdst"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::exoticSeaFoodStall);
+        if (String::equals(rideEntryName, "rct2.ride.toffs"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::toffeeAppleStall);
+
+        if (String::equals(rideEntryName, "rct2.ride.coffs"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::coffeeShop);
+        if (String::equals(rideEntryName, "rct2.ride.drnks"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::drinkStall);
+        if (String::equals(rideEntryName, "rct2.ride.lemst"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::lemonadeStall);
+
+        if (String::equals(rideEntryName, "rct2.ride.balln"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::balloonStall);
+        if (String::equals(rideEntryName, "rct2.ride.hatst"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::hatStall);
+        if (String::equals(rideEntryName, "rct2.ride.souvs"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::souvenirStall);
+        if (String::equals(rideEntryName, "rct2.ride.tshrt"))
+            return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::tShirtStall);
+
+        // No longer needed
+        //     if (String::equals(rideEntryName, "rct2.ride.tlt1"))
+        //         return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::toilets);
+        //    if (String::equals(rideEntryName, "rct2.ride.ptct1"))
+        //        return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::woodenRollerCoaster);
+        //    if (String::equals(rideEntryName, "rct2.ride.zldb"))
+        //        return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::steelMiniRollerCoaster);
+        //    if (String::equals(rideEntryName, "rct2.ride.arrt1"))
+        //        return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::steelCorkscrewRollerCoaster);
+        //    if (String::equals(rideEntryName, "rct2.ride.kart1"))
+        //        return SPR_CSG_RIDE_PREVIEWS_BEGIN + EnumValue(RCT1::RideType::goKarts);
+
+        return kImageIndexUndefined;
+    }
+
     class NewRideWindow final : public Window
     {
     private:
@@ -474,10 +669,19 @@ namespace OpenRCT2::Ui::Windows
                         borderStyle, Rectangle::FillBrightness::dark);
                 }
 
-                // Draw ride image with feathered border
-                auto mask = ImageId(SPR_NEW_RIDE_MASK);
-                auto rideImage = ImageId(GetRideImage(*listItem));
-                GfxDrawSpriteRawMasked(rt, coords + ScreenCoordsXY{ 2, 2 }, mask, rideImage);
+                auto alternativeImage = WindowNewRideGetAlternativeImage(listItem->EntryIndex);
+                if (alternativeImage == kImageIndexUndefined)
+                {
+                    // Draw ride image with feathered border
+                    auto mask = ImageId(SPR_NEW_RIDE_MASK);
+                    auto rideImage = ImageId(GetRideImage(*listItem));
+                    GfxDrawSpriteRawMasked(rt, coords + ScreenCoordsXY{ 2, 2 }, mask, rideImage);
+                }
+                else
+                {
+                    // These images are already feathered
+                    GfxDrawSprite(rt, ImageId(alternativeImage), coords + ScreenCoordsXY{ 2, 2 });
+                }
 
                 // Next position
                 coords.x += kScrollItemSize;
